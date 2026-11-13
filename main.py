@@ -21,6 +21,8 @@ def calculate_category_totals(df):
 def find_largest_expense(df):
     return df.loc[df["Amount"].idxmin()]
 
+def find_top_category(df): 
+   return df.loc[df["Amount"].idxmin()]
 
 df = load_transactions()
 income, expenses, net_savings, total_transactions = calculate_summary(df)
@@ -41,7 +43,13 @@ largest_expense = find_largest_expense(df)
 print("\nLargest Expense: ")
 print(f'{largest_expense["Description"]} - $ {abs(largest_expense["Amount"]):.2f}')
 
+#find the category that the largest expense belongs to 
+top_category = find_top_category(df)
+print("\nTop category: ")
+print(f'{top_category["Category"]} ${abs(top_category["Amount"]):.2f}')
 
+
+#plot chart 
 category_chart = abs(category_totals)
 fig = px.bar(
     x = category_chart.index,
@@ -50,4 +58,3 @@ fig = px.bar(
     title = "Spending by Category"
 )
 fig.show()
-print(type(category_chart))

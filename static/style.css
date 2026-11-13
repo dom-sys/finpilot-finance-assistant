@@ -23,3 +23,57 @@ h1 {
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     font-size: 20px;
 }
+.chart-card {
+    background: white;
+    padding: 20px;
+    margin: 20px 0; 
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.transaction-history {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+#transactionSearch {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+#transactionTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#transactionTable th,
+#transactionTable td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#transactionTable th {
+    background-color: #f8fafc;
+    font-weight: 600;
+}
+
+#transactionTable tbody tr:hover {
+    background-color: #f9fafb;
+}
+.income {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.expense {
+    color: #dc2626;
+    font-weight: 600;
+}
