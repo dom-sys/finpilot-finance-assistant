@@ -1,60 +1,44 @@
-import pandas as pd
-import plotly.express as px 
+"""Print a summary in the terminal.
 
-#Functions
+Usage: python main.py [path/to/transactions.csv]
+"""
 
-def load_transactions():
-    return pd.read_csv("data/transactions.csv")
-def calculate_summary(df):
- income = df[df["Amount"] > 0]["Amount"].sum()
- expenses = abs(df[df["Amount"] < 0] ["Amount"].sum())
- net_savings = income - expenses
+import sys
 
- return income, expenses, net_savings, len(df) 
-
-def calculate_category_totals(df):
-    category_totals = (df[df["Amount"]< 0]
-.groupby("Category")["Amount"].sum()
+from analytics import (
+    DEFAULT_FILE,
+    calculate_category_totals,
+    calculate_summary,
+    find_largest_expense,
+    find_top_category,
+    load_transactions,
 )
-    return (abs(category_totals))
-
-def find_largest_expense(df):
-    return df.loc[df["Amount"].idxmin()]
-
-def find_top_category(df): 
-   return df.loc[df["Amount"].idxmin()]
-
-df = load_transactions()
-income, expenses, net_savings, total_transactions = calculate_summary(df)
-print(f" Total Transactions:", total_transactions)
-
-print(f" Total Income: ${income:.2f}")
-print(f" Total Expenses:  ${expenses:.2f}")
-print(f" Net Savings: ${net_savings:.2f}")
-
-#check spending by category
-
-category_totals = calculate_category_totals(df)
-print("\n Spending by Category: ", category_totals)
 
 
-#find the biggest expense
-largest_expense = find_largest_expense(df)
-print("\nLargest Expense: ")
-print(f'{largest_expense["Description"]} - $ {abs(largest_expense["Amount"]):.2f}')
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_FILE
+    try:
+        df = load_transactions(path)
+    except (OSError, ValueError) as error:
+        sys.exit(f"Could not read {path}: {error}")
 
-#find the category that the largest expense belongs to 
-top_category = find_top_category(df)
-print("\nTop category: ")
-print(f'{top_category["Category"]} ${abs(top_category["Amount"]):.2f}')
+    income, expenses, net_savings, count = calculate_summary(df)
+    print(f"Transactions:  {count}")
+    print(f"Income:        ${income:,.2f}")
+    print(f"Expenses:      ${expenses:,.2f}")
+    print(f"Net savings:   ${net_savings:,.2f}")
+
+    print("\nSpending by category")
+    for category, total in calculate_category_totals(df).items():
+        print(f"  {category:<16} ${total:>10,.2f}")
+
+    largest = find_largest_expense(df)
+    if largest is not None:
+        category, total = find_top_category(df)
+        print(f"\nLargest expense: {largest['Description']} "
+              f"(${abs(largest['Amount']):,.2f})")
+        print(f"Top category:    {category} (${total:,.2f})")
 
 
-#plot chart 
-category_chart = abs(category_totals)
-fig = px.bar(
-    x = category_chart.index,
-    y = category_chart.values, 
-    labels = {"x": "Category", "y": "Amount($)"},
-    title = "Spending by Category"
-)
-fig.show()
+if __name__ == "__main__":
+    main()

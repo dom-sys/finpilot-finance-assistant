@@ -2,7 +2,10 @@
 import pandas as pd
 import pytest
 from analytics import (
+    calculate_monthly_totals,
+    calculate_savings_rate,
     calculate_summary,
+    comparison_period,
     find_largest_expense,
     validate_transactions,
     filter_transactions_by_month
@@ -89,3 +92,59 @@ def test_missing_columns():
 
     with pytest.raises(ValueError, match="Missing columns"):
         validate_transactions(df)
+
+
+def test_accepts_common_bank_formats():
+    df = validate_transactions(pd.DataFrame({
+        "date": ["10/05/2026", "2026-10-06"],
+        "description": ["Rent", "Refund"],
+        "category": ["Housing", "Shopping"],
+        "amount": ["($1,200.50)", "$20.00"],
+    }))
+
+    assert df["Amount"].tolist() == [-1200.50, 20.00]
+    assert df["Date"].iloc[0] == pd.Timestamp("2026-10-05")
+
+
+def test_error_names_the_spreadsheet_row():
+    df = pd.DataFrame({
+        "Date": ["2026-10-01", "2026-10-02"],
+        "Description": ["Salary", "Coffee"],
+        "Category": ["Income", "Food"],
+        "Amount": ["3000", "hello"],
+    })
+
+    with pytest.raises(ValueError, match="row 3"):
+        validate_transactions(df)
+
+
+def test_savings_rate():
+    assert calculate_savings_rate(2000, 500) == 25
+    assert calculate_savings_rate(0, -100) is None
+
+
+def test_unfinished_month_compares_the_same_days():
+    start, end = comparison_period("2026-12", pd.Timestamp("2026-12-27"))
+    assert (start, end) == (pd.Timestamp("2026-11-01"), pd.Timestamp("2026-11-27"))
+
+
+def test_finished_month_compares_the_whole_month():
+    start, end = comparison_period("2026-11", pd.Timestamp("2026-12-27"))
+    assert (start, end) == (pd.Timestamp("2026-10-01"), pd.Timestamp("2026-10-31"))
+
+
+def test_comparison_when_previous_month_is_shorter():
+    _, end = comparison_period("2026-03", pd.Timestamp("2026-03-30"))
+    assert end == pd.Timestamp("2026-02-28")
+
+
+def test_monthly_totals_include_empty_months():
+    df = pd.DataFrame({
+        "Date": pd.to_datetime(["2026-01-10", "2026-03-10"]),
+        "Amount": [100.0, -40.0],
+    })
+
+    totals = calculate_monthly_totals(df)
+
+    assert totals["Income"].tolist() == [100, 0, 0]
+    assert totals["Expenses"].tolist() == [0, 0, 40]
