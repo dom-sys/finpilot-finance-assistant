@@ -1,195 +1,192 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>FinPilot Dashboard</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="See where your money goes, from a CSV of your transactions.">
+    <title>FinPilot</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('plotly_js') }}"></script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
-
 <body>
-    <div class="dashboard">
 
-        <h1>FinPilot Dashboard</h1>
-
-<!-- Month Filter -->
-<div class="card">
-    <h3>Select Month</h3>
-
-    <form method="GET" action="{{ url_for('home') }}">
-        <select name="month" onchange="this.form.submit()">
-
-            {% for month in available_months %}
-
-                <option
-                    value="{{ month }}"
-                    {% if month == selected_month %}
-                        selected
-                    {% endif %}
-                >
-                    {{ month }}
-                </option>
-
-            {% endfor %}
-
-        </select>
-    </form>
-</div>
-
-
-        <!-- CSV Upload Form -->
-        <div class="card">
-            <h2>Import Transactions</h2>
-
-            <p>Upload a CSV file to analyze your finances.</p>
-
-            <form action="{{ url_for('upload_transactions') }}"
-                  method="POST"
-                  enctype="multipart/form-data">
-
-                <input
-                    type="file"
-                    name="file"
-                    accept=".csv"
-                    required
-                >
-
-                <button type="submit">
-                    Upload & Analyze
-                </button>
-
+<header class="topbar">
+    <div class="wrap topbar-row">
+        <a class="brand" href="{{ url_for('home') }}">FinPilot</a>
+        <div class="source">
+            <span class="source-name">
+                {% if using_upload %}{{ filename or "Your file" }}{% else %}Sample data{% endif %}
+            </span>
+            {% if using_upload %}
+            <form method="POST" action="{{ url_for('reset_data') }}">
+                <button class="button quiet" type="submit">Delete my file</button>
             </form>
-        </div>
-
-        <!-- Success and Error Messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-
-            {% if messages %}
-
-                {% for category, message in messages %}
-
-                    <div class="card">
-                        <strong>{{ category | capitalize }}:</strong>
-                        {{ message }}
-                    </div>
-
-                {% endfor %}
-
             {% endif %}
-
-        {% endwith %}
-
-        <!-- Financial Summary -->
-        <div class="card">
-            Total Transactions: {{ total_transactions }}
+            <button class="button" type="button" id="open-upload">Upload CSV</button>
         </div>
+    </div>
+</header>
 
-        <div class="card">
-            Total Income: ${{ income }}
+<dialog id="upload-dialog" aria-labelledby="upload-title">
+    <form method="POST" action="{{ url_for('upload_transactions') }}" enctype="multipart/form-data">
+        <h2 id="upload-title">Upload your transactions</h2>
+        <p>Your CSV needs these four columns. Use negative amounts for spending.</p>
+        <pre>Date,Description,Category,Amount
+2026-12-01,Salary,Income,1600
+2026-12-04,Corner Market,Groceries,-52.10</pre>
+        <label for="file">CSV file, up to 2 MB</label>
+        <input type="file" id="file" name="file" accept=".csv" required>
+        <div class="dialog-actions">
+            <button class="button quiet" type="button" id="close-upload">Cancel</button>
+            <button class="button primary" type="submit">Upload CSV</button>
         </div>
+    </form>
+</dialog>
 
-        <div class="card">
-            Total Expenses: ${{ expenses }}
-        </div>
+<main class="wrap">
 
-        <div class="card">
-            Net Savings: ${{ net_savings }}
-        </div>
+    {% for level, message in get_flashed_messages(with_categories=true) %}
+    <p class="message {{ level }}" role="status">{{ message }}</p>
+    {% endfor %}
 
-        <div class="card">
-            <strong>Largest Expense</strong>
-            <p>
-                {{ largest_expense_desc }}
-                (${{ largest_expense_amount }})
-            </p>
-        </div>
+    <form class="filters" id="filters" method="GET" action="{{ url_for('home') }}">
+        <label>Period
+            <select name="period">
+                {% for month in period.months %}
+                <option value="{{ month }}" {% if period.choice == month %}selected{% endif %}>{{ month_names[month] }}</option>
+                {% endfor %}
+                <option value="all" {% if period.choice == "all" %}selected{% endif %}>All months</option>
+                <option value="custom" {% if period.choice == "custom" %}selected{% endif %}>Custom dates</option>
+            </select>
+        </label>
+        <span class="dates" id="dates" {% if period.choice != "custom" %}hidden{% endif %}>
+            <label>From <input type="date" name="start" value="{{ period.start.strftime('%Y-%m-%d') }}" {% if period.choice != "custom" %}disabled{% endif %}></label>
+            <label>To <input type="date" name="end" value="{{ period.end.strftime('%Y-%m-%d') }}" {% if period.choice != "custom" %}disabled{% endif %}></label>
+        </span>
+        <label>Category
+            <select name="category">
+                <option value="">All categories</option>
+                {% for name in categories %}
+                <option value="{{ name }}" {% if name == category %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Type
+            <select name="type">
+                <option value="">Income and expenses</option>
+                <option value="income" {% if kind == "income" %}selected{% endif %}>Income</option>
+                <option value="expense" {% if kind == "expense" %}selected{% endif %}>Expenses</option>
+            </select>
+        </label>
+        <button class="button" type="submit" id="apply">Apply</button>
+        {% if is_filtered %}
+        <a class="clear" href="{{ url_for('home', period=period.choice, start=request.args.get('start'), end=request.args.get('end')) }}">Clear category and type</a>
+        {% endif %}
+    </form>
 
-        <!-- Spending Chart -->
-        <div class="chart-card">
-            {{ chart_html | safe }}
-        </div>
+    <section class="panel overview" aria-labelledby="headline">
+        <h1 id="headline">{{ headline }}{% if category %} <span class="scope">({{ category }} only)</span>{% endif %}</h1>
+        {% if pace_chart %}
+        <p class="caption">Running total of spending by day</p>
+        {{ pace_chart | safe }}
+        {% else %}
+        <p class="empty">Nothing to chart here. Try another period or clear the filters.</p>
+        {% endif %}
+        <dl class="figures">
+            <div><dt>Income</dt><dd>${{ "{:,.2f}".format(income) }}</dd></div>
+            <div><dt>Expenses</dt><dd>${{ "{:,.2f}".format(expenses) }}</dd></div>
+            <div><dt>Net savings</dt><dd>{{ "-" if net_savings < 0 }}${{ "{:,.2f}".format(net_savings | abs) }}</dd></div>
+            <div><dt>Savings rate</dt><dd>{% if savings_rate is none %}<span class="none">No income</span>{% else %}{{ "%.0f" | format(savings_rate) }}%{% endif %}</dd></div>
+        </dl>
+    </section>
 
+    <div class="columns">
+        <section class="panel" aria-labelledby="insights-title">
+            <h2 id="insights-title">What stands out</h2>
+            {% if insights %}
+            <ul class="insights">
+                {% for insight in insights %}
+                <li class="{{ insight.tone }}">
+                    <strong>{{ insight.title }}</strong>
+                    <span>{{ insight.detail }}</span>
+                    {% if insight.category and insight.category != category %}
+                    <a href="{{ url_for('home', period=period.choice, start=request.args.get('start'), end=request.args.get('end'), category=insight.category) }}">See {{ insight.category }}</a>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty">Nothing unusual in this selection.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel" aria-labelledby="category-title">
+            <h2 id="category-title">Spending by category</h2>
+            {% if category_chart %}
+            <p class="caption">Select a bar to see only that category</p>
+            {{ category_chart | safe }}
+            {% else %}
+            <p class="empty">No expenses in this selection.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel" aria-labelledby="monthly-title">
+            <h2 id="monthly-title">Income and expenses by month</h2>
+            {% if monthly_chart %}
+            <p class="caption">Every month in the file</p>
+            {{ monthly_chart | safe }}
+            {% else %}
+            <p class="empty">No transactions match these filters.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel" aria-labelledby="recurring-title">
+            <h2 id="recurring-title">Repeats every month</h2>
+            {% if recurring %}
+            <p class="caption">${{ "{:,.2f}".format(recurring_total) }} a month, ${{ "{:,.0f}".format(recurring_total * 12) }} a year</p>
+            <table class="recurring">
+                <thead><tr><th>Charge</th><th class="number">Monthly</th><th class="number">Yearly</th></tr></thead>
+                <tbody>
+                    {% for item in recurring %}
+                    <tr>
+                        <td>{{ item.description }}</td>
+                        <td class="number">${{ "{:,.2f}".format(item.amount) }}</td>
+                        <td class="number">${{ "{:,.0f}".format(item.yearly) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty">No repeating charges found. FinPilot needs at least three months of the same charge.</p>
+            {% endif %}
+        </section>
     </div>
 
-<!-- Transaction History -->
-<div class="card transaction-history">
-
-    <h2>Transaction History</h2>
-
-    <input
-        type="text"
-        id="transactionSearch"
-        placeholder="Search transactions..."
-        onkeyup="searchTransactions()"
-    >
-
-    <table id="transactionTable">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Description</th>
-                <th>Category</th>
-                <th>Amount</th>
-            </tr>
-        </thead>
-
-           
-<tbody>
-    {% for transaction in transactions %}
-    <tr>
-        <td>{{ transaction["Date"] }}</td>
-
-        <td>{{ transaction["Description"] }}</td>
-
-        <td>{{ transaction["Category"] }}</td>
-
-        <td>
-            {% if transaction["Amount"] > 0 %}
-                <span class="income">
-                    +${{ "%.2f"|format(transaction["Amount"]) }}
-                </span>
-            {% else %}
-                <span class="expense">
-                    -${{ "%.2f"|format(transaction["Amount"]|abs) }}
-                </span>
-            {% endif %}
-        </td>
-    </tr>
-    {% endfor %}
- </tbody>
-    </table>
-
-</div>
-   
-<script>
-function searchTransactions() {
-    const searchInput = document
-        .getElementById("transactionSearch")
-        .value
-        .toLowerCase();
-
-    const rows = document.querySelectorAll(
-        "#transactionTable tbody tr"
-    );
-
-    rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-
-        if (text.includes(searchInput)) {
-            row.style.display = "";
-        } else {
-            row.style.display = "none";
-        }
-    });
-}
-</script>
-  
+    <section class="panel" aria-labelledby="transactions-title">
+        <div class="table-head">
+            <h2 id="transactions-title">Transactions</h2>
+            <span id="result-count" role="status">{{ count }} shown</span>
+            <input type="search" id="search" placeholder="Search this list" aria-label="Search transactions">
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="transactions-title">
+            <table id="transactions" {% if period.choice not in ["all", "custom"] %}class="one-month"{% endif %}>
+                <thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="number">Amount</th></tr></thead>
+                <tbody>
+                    {% for item in transactions %}
+                    <tr>
+                        <td class="date"><span class="year">{{ item.Date.strftime("%Y-") }}</span>{{ item.Date.strftime("%m-%d") }}</td>
+                        <td>{{ item.Description }}</td>
+                        <td>{{ item.Category }}</td>
+                        <td class="number {{ 'income' if item.Amount > 0 }}">{{ "+" if item.Amount > 0 else "-" if item.Amount < 0 }}${{ "{:,.2f}".format(item.Amount | abs) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p class="empty" id="no-results" {% if transactions %}hidden{% endif %}>No transactions match.</p>
+        </div>
+    </section>
+</main>
 </body>
-
 </html>
-

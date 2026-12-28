@@ -1,8 +1,169 @@
-
-Description,Category,Amount
-Salary,Income,3000
-Rent,Housing,-1200
-Groceries,Food,-150
-Coffee,Food,hello
-Bus,Transportation,-40
-Shopping,Shopping,-100
+Date,Description,Category,Amount
+2026-07-01,Rent,Housing,-1200
+2026-07-01,Salary,Income,1600
+2026-07-02,Corner Deli,Dining,-10.15
+2026-07-02,Corner Deli,Dining,-7.97
+2026-07-02,Transit card refill,Transportation,-34
+2026-07-03,Phone plan,Bills,-45
+2026-07-03,Pizza by the Slice,Dining,-15.04
+2026-07-04,Green Basket Grocery,Groceries,-72.12
+2026-07-05,Electric bill,Bills,-96.2
+2026-07-07,Thrift Shop,Shopping,-19.18
+2026-07-08,Music streaming,Subscriptions,-11.99
+2026-07-08,Campus Coffee,Dining,-18.23
+2026-07-08,Corner Deli,Dining,-27.75
+2026-07-08,Campus Coffee,Dining,-18.36
+2026-07-09,Ride share,Transportation,-16.19
+2026-07-11,Green Basket Grocery,Groceries,-61.43
+2026-07-11,Movie tickets,Entertainment,-27.96
+2026-07-12,Gym membership,Health,-35
+2026-07-12,Thrift Shop,Shopping,-49.91
+2026-07-15,Salary,Income,1600
+2026-07-16,Transit card refill,Transportation,-34
+2026-07-17,Video streaming,Subscriptions,-15.49
+2026-07-18,Corner Market,Groceries,-67.57
+2026-07-19,Corner Deli,Dining,-14.52
+2026-07-25,Corner Market,Groceries,-51.16
+2026-08-01,Rent,Housing,-1200
+2026-08-01,Salary,Income,1600
+2026-08-02,Transit card refill,Transportation,-34
+2026-08-03,Phone plan,Bills,-45
+2026-08-03,Campus Coffee,Dining,-17.29
+2026-08-04,Corner Market,Groceries,-51.41
+2026-08-05,Electric bill,Bills,-102.4
+2026-08-06,Taqueria Luna,Dining,-6.96
+2026-08-06,Noodle House,Dining,-8.65
+2026-08-08,Music streaming,Subscriptions,-11.99
+2026-08-10,Corner Deli,Dining,-16.88
+2026-08-11,Corner Market,Groceries,-58.32
+2026-08-11,Pizza by the Slice,Dining,-11.91
+2026-08-12,Gym membership,Health,-35
+2026-08-12,Noodle House,Dining,-10.96
+2026-08-14,Weekend bus trip,Travel,-128.5
+2026-08-15,Salary,Income,1600
+2026-08-15,Corner Deli,Dining,-27.16
+2026-08-16,Pizza by the Slice,Dining,-5.94
+2026-08-16,Transit card refill,Transportation,-34
+2026-08-17,Video streaming,Subscriptions,-15.49
+2026-08-18,Corner Market,Groceries,-55.87
+2026-08-19,Pharmacy,Health,-14.25
+2026-08-21,Campus Bookstore,Shopping,-28.97
+2026-08-21,Concert ticket,Entertainment,-33.13
+2026-08-22,Freelance web design,Income,250
+2026-08-24,Home Goods Store,Shopping,-47.64
+2026-08-25,Green Basket Grocery,Groceries,-65.98
+2026-09-01,Rent,Housing,-1200
+2026-09-01,Salary,Income,1600
+2026-09-02,Transit card refill,Transportation,-34
+2026-09-03,Phone plan,Bills,-45
+2026-09-04,Corner Market,Groceries,-68.24
+2026-09-04,Pizza by the Slice,Dining,-6.41
+2026-09-05,Electric bill,Bills,-78.1
+2026-09-07,Campus Bookstore,Shopping,-52.02
+2026-09-08,Music streaming,Subscriptions,-11.99
+2026-09-08,Pizza by the Slice,Dining,-14.38
+2026-09-11,Green Basket Grocery,Groceries,-55.07
+2026-09-11,Thrift Shop,Shopping,-32.27
+2026-09-12,Gym membership,Health,-35
+2026-09-13,Noodle House,Dining,-5.54
+2026-09-15,Salary,Income,1600
+2026-09-15,Noodle House,Dining,-9.03
+2026-09-16,Campus Coffee,Dining,-8.99
+2026-09-16,Transit card refill,Transportation,-34
+2026-09-17,Video streaming,Subscriptions,-15.49
+2026-09-17,Ride share,Transportation,-19.04
+2026-09-17,Concert ticket,Entertainment,-35.22
+2026-09-18,Corner Market,Groceries,-40.18
+2026-09-21,Cloud storage,Subscriptions,-2.99
+2026-09-22,Pizza by the Slice,Dining,-11.83
+2026-09-25,Green Basket Grocery,Groceries,-61.3
+2026-09-25,Noodle House,Dining,-8.1
+2026-10-01,Rent,Housing,-1200
+2026-10-01,Salary,Income,1600
+2026-10-01,Taqueria Luna,Dining,-15.05
+2026-10-02,Transit card refill,Transportation,-34
+2026-10-03,Phone plan,Bills,-45
+2026-10-03,Taqueria Luna,Dining,-15.58
+2026-10-04,Corner Market,Groceries,-43.43
+2026-10-05,Electric bill,Bills,-61.5
+2026-10-05,Corner Deli,Dining,-27.81
+2026-10-06,Campus Bookstore,Shopping,-40.43
+2026-10-06,Home Goods Store,Shopping,-38.94
+2026-10-08,Music streaming,Subscriptions,-11.99
+2026-10-11,Corner Market,Groceries,-43.45
+2026-10-12,Gym membership,Health,-35
+2026-10-12,Corner Deli,Dining,-18.59
+2026-10-13,Pizza by the Slice,Dining,-7.48
+2026-10-15,Salary,Income,1600
+2026-10-16,Transit card refill,Transportation,-34
+2026-10-17,Video streaming,Subscriptions,-15.49
+2026-10-17,Concert ticket,Entertainment,-14.61
+2026-10-18,Corner Market,Groceries,-38.43
+2026-10-19,Pharmacy,Health,-17.05
+2026-10-21,Cloud storage,Subscriptions,-2.99
+2026-10-21,Campus Coffee,Dining,-15.96
+2026-10-21,Pizza by the Slice,Dining,-6.49
+2026-10-22,Freelance web design,Income,400
+2026-10-25,Corner Market,Groceries,-47.46
+2026-10-25,Corner Deli,Dining,-14.42
+2026-11-01,Rent,Housing,-1200
+2026-11-01,Salary,Income,1600
+2026-11-02,Transit card refill,Transportation,-34
+2026-11-03,Phone plan,Bills,-45
+2026-11-04,Corner Market,Groceries,-60.11
+2026-11-05,Electric bill,Bills,-66.9
+2026-11-07,Corner Deli,Dining,-13.68
+2026-11-08,Music streaming,Subscriptions,-11.99
+2026-11-08,Campus Bookstore,Shopping,-47.97
+2026-11-10,Campus Coffee,Dining,-8.46
+2026-11-11,Corner Market,Groceries,-60.84
+2026-11-12,Gym membership,Health,-35
+2026-11-15,Salary,Income,1600
+2026-11-16,Pizza by the Slice,Dining,-16.53
+2026-11-16,Taqueria Luna,Dining,-17.39
+2026-11-16,Transit card refill,Transportation,-34
+2026-11-17,Video streaming,Subscriptions,-15.49
+2026-11-18,Green Basket Grocery,Groceries,-59.68
+2026-11-21,Cloud storage,Subscriptions,-2.99
+2026-11-22,Freelance web design,Income,180
+2026-11-23,Corner Deli,Dining,-26.94
+2026-11-23,Concert ticket,Entertainment,-32.7
+2026-11-24,Noodle House,Dining,-22.77
+2026-11-24,Train tickets home,Travel,-146
+2026-11-25,Green Basket Grocery,Groceries,-42.42
+2026-11-25,Corner Deli,Dining,-12.15
+2026-11-25,Ride share,Transportation,-22.5
+2026-11-25,Campus Bookstore,Shopping,-36.81
+2026-12-01,Rent,Housing,-1200
+2026-12-01,Salary,Income,1600
+2026-12-01,Noodle House,Dining,-16.33
+2026-12-02,Transit card refill,Transportation,-34
+2026-12-03,Phone plan,Bills,-45
+2026-12-03,Campus Coffee,Dining,-26.83
+2026-12-04,Green Basket Grocery,Groceries,-60.91
+2026-12-05,Electric bill,Bills,-74.3
+2026-12-06,Pizza by the Slice,Dining,-23.94
+2026-12-07,Corner Deli,Dining,-27.96
+2026-12-07,Pizza by the Slice,Dining,-19.98
+2026-12-08,Music streaming,Subscriptions,-11.99
+2026-12-08,Pizza by the Slice,Dining,-9.72
+2026-12-08,Concert ticket,Entertainment,-17.81
+2026-12-09,Laptop repair,Shopping,-289
+2026-12-11,Corner Market,Groceries,-67.02
+2026-12-12,Gym membership,Health,-35
+2026-12-12,Campus Coffee,Dining,-10.29
+2026-12-13,Home Goods Store,Shopping,-49.24
+2026-12-15,Salary,Income,1600
+2026-12-15,Noodle House,Dining,-27.92
+2026-12-16,Noodle House,Dining,-22.54
+2026-12-16,Transit card refill,Transportation,-34
+2026-12-17,Video streaming,Subscriptions,-15.49
+2026-12-18,Green Basket Grocery,Groceries,-64.64
+2026-12-19,Pharmacy,Health,-20.15
+2026-12-20,Campus Coffee,Dining,-16.51
+2026-12-20,Holiday gifts,Shopping,-164.75
+2026-12-21,Cloud storage,Subscriptions,-2.99
+2026-12-21,Noodle House,Dining,-24.19
+2026-12-25,Corner Market,Groceries,-45.2
+2026-12-26,Taqueria Luna,Dining,-16.47
+2026-12-26,Campus Bookstore,Shopping,-34.38

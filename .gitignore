@@ -16,6 +16,7 @@ venv/
 
 # Uploaded financial transactions
 data/active_transactions.csv
+data/uploads/
 
 # Local databases
 *.db
